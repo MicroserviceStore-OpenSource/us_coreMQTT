@@ -1,0 +1,17 @@
+--- a/source/include/core_mqtt.h
++++ b/source/include/core_mqtt.h
+@@ -33,6 +33,13 @@
+ /* MQTT_DO_NOT_USE_CUSTOM_CONFIG allows building the MQTT library
+  * without a custom config. If a custom config is provided, the
+  * MQTT_DO_NOT_USE_CUSTOM_CONFIG macro should not be defined. */
++#ifndef MQTT_STATE_ARRAY_MAX_COUNT
++    #define MQTT_STATE_ARRAY_MAX_COUNT    ( 4U )
++#endif
++
++#ifndef MQTT_PINGRESP_TIMEOUT_MS
++    #define MQTT_PINGRESP_TIMEOUT_MS      ( 5000U )
++#endif
++
+ #ifndef MQTT_DO_NOT_USE_CUSTOM_CONFIG
+     /* Include custom config file before other headers. */
+     #include "core_mqtt_config.h"

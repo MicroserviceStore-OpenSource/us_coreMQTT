@@ -1,0 +1,30 @@
+--- a/coreMQTT/source/include/core_mqtt_config_defaults.h
++++ b/coreMQTT/source/include/core_mqtt_config_defaults.h
+@@ -0,0 +1,0 @@
+diff --git a/coreMQTT/source/include/core_mqtt_config.h b/coreMQTT/source/include/core_mqtt_config.h
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/coreMQTT/source/include/core_mqtt_config.h
+@@ -0,0 +1,20 @@
++#ifndef CORE_MQTT_CONFIG_H
++#define CORE_MQTT_CONFIG_H
++
++/*
++ * Minimal coreMQTT configuration for the single-threaded Microservice
++ * environment. State update hooks are not required, so they are defined
++ * as empty no-ops. Logging is routed to nothing to keep the library
++ * self-contained inside the Microservice.
++ */
++
++#define MQTT_PRE_SEND_HOOK( pContext )
++#define MQTT_POST_SEND_HOOK( pContext )
++#define MQTT_PRE_STATE_UPDATE_HOOK( pContext )
++#define MQTT_POST_STATE_UPDATE_HOOK( pContext )
++
++#define LogError( message )
++#define LogWarn( message )
++#define LogInfo( message )
++#define LogDebug( message )
++
++#endif /* CORE_MQTT_CONFIG_H */
